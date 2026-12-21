@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = ["core", "scripting", "overlay", "ui"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.77"
+repository = "https://github.com/MDCforLEGAL/GameX-Launcher"
+authors = ["GameX Launcher contributors"]
+
+[workspace.dependencies]
+# Script engine for user-made HUD mods. `sync` lets the AST cross the
+# JNI/overlay threads safely.
+rhai = { version = "1.20", features = ["sync"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0"
+
+# Release settings tuned for Android shared libraries.
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

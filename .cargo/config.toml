@@ -1,0 +1,17 @@
+# Cross-compilation settings for the Android NDK.
+#
+# The linker itself comes from the NDK. Use `cargo-ndk` (recommended) or set
+# CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER to
+# $ANDROID_NDK_HOME/toolchains/llvm/prebuilt/<host>/bin/aarch64-linux-android<api>-clang
+#
+# Android 15+ requires 16 KiB memory pages, so the shared library must be
+# linked with a 16 KiB maximum page size.
+
+[target.aarch64-linux-android]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]
+
+[target.armv7-linux-androideabi]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]
+
+[target.x86_64-linux-android]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]
