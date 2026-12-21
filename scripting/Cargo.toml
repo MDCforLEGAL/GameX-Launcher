@@ -1,0 +1,17 @@
+[package]
+name = "gamex-scripting"
+description = "Sandboxed Rhai script engine for GameX Launcher HUD mods"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lib]
+name = "gamex_scripting"
+crate-type = ["lib"]
+
+[dependencies]
+rhai.workspace = true
+serde.workspace = true
+thiserror.workspace = true
