@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "subway_surfers_city",
+  "package_name": "com.sybogames.subway.surfers.game",
+  "display_name": "Subway Surfers City",
+  "developer": "SYBO Games",
+  "default_widgets": ["fps", "stopwatch", "device", "crosshair", "notes"],
+  "overlay": {
+    "start_expanded": false,
+    "button_opacity": 0.7,
+    "scale": 1.0
+  },
+  "fair_play_note": "GameX only draws an overlay above the game. It does not modify the game or automate touch. Follow the SYBO Terms of Service."
+}
