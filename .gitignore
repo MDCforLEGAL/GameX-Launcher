@@ -1,6 +1,11 @@
 # Rust build output
 /target/
 
+# Android build output and native libraries built by CI
+/android/app/src/main/jniLibs/
+/android/.cxx/
+/android/local.properties
+
 # Gradle files
 .gradle/
 build/

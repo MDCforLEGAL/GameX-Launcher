@@ -13,6 +13,7 @@ name = "gamex_core"
 crate-type = ["lib", "cdylib"]
 
 [dependencies]
+jni = "0.21"
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

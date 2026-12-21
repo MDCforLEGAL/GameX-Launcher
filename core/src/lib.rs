@@ -4,10 +4,12 @@
 //!
 //! * [`profile`] loads game profiles (`profiles/*.json`). A profile tells the
 //!   launcher which package to look for and which HUD widgets to load.
+//! * [`jni_bridge`] exports the two functions the Android app calls.
 //!
 //! The Android side (PackageManager scan, game launch `Intent`, foreground
 //! service) builds on this crate through JNI in a later step.
 
+pub mod jni_bridge;
 pub mod profile;
 
 pub use profile::{
