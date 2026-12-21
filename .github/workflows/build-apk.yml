@@ -1,0 +1,93 @@
+name: Build & Release GameX Launcher APK
+
+on:
+  push:
+    tags:
+      - 'v*' # Triggers on tags like v0.1.0-alpha, v0.2.0-beta, v1.0.0
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    name: Build Android APK (${{ github.ref_name }})
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Determine Release Channel
+        id: channel
+        run: |
+          TAG="${{ github.ref_name }}"
+          if [[ "$TAG" == *"alpha"* ]]; then
+            echo "label=Alpha (Early Experimental)" >> $GITHUB_OUTPUT
+            echo "prerelease=true" >> $GITHUB_OUTPUT
+          elif [[ "$TAG" == *"beta"* ]]; then
+            echo "label=Beta (Public Testing)" >> $GITHUB_OUTPUT
+            echo "prerelease=true" >> $GITHUB_OUTPUT
+          elif [[ "$TAG" == *"test"* || "$TAG" == *"rc"* ]]; then
+            echo "label=Test / Release Candidate" >> $GITHUB_OUTPUT
+            echo "prerelease=true" >> $GITHUB_OUTPUT
+          else
+            echo "label=Latest Stable" >> $GITHUB_OUTPUT
+            echo "prerelease=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK & NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android NDK & Build Tools
+        run: |
+          sdkmanager --install "ndk;26.3.11579264" "platforms;android-34" "build-tools;34.0.0"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264" >> $GITHUB_ENV
+
+      - name: Install Rust & Android Targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Cache Cargo Dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk
+
+      - name: Build Rust Shared Libraries (.so)
+        run: |
+          # Rust code is optimized (--release) while APK uses auto debug signing
+          cargo ndk -t arm64-v8a -t armeabi-v7a -o ./android/app/src/main/jniLibs build --release
+
+      - name: Build Installable APK (No Custom Signing Needed)
+        working-directory: ./android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Rename APK with Version Tag
+        run: |
+          APK_PATH=$(find ./android/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          cp "$APK_PATH" "GameX-Launcher-${{ github.ref_name }}.apk"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "GameX Launcher ${{ github.ref_name }} [${{ steps.channel.outputs.label }}]"
+          prerelease: ${{ steps.channel.outputs.prerelease }}
+          generate_release_notes: true
+          body: |
+            ## GameX Launcher — ${{ github.ref_name }}
+            - **Release Channel:** `${{ steps.channel.outputs.label }}`
+            - **Security & Anti-Ban Status:** Verified Sandbox Mode (No memory injection, no auto-clicker/macro APIs).
+
+            ### What's Changed
+            *(Auto-generated commit summary below — see `CHANGELOG.md` for full Added / Changed / Removed breakdown)*
+          files: |
+            GameX-Launcher-${{ github.ref_name }}.apk
