@@ -1,0 +1,16 @@
+[package]
+name = "gamex-ui"
+description = "GameX Launcher hub and Create Mod studio UI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lib]
+name = "gamex_ui"
+crate-type = ["lib"]
+
+[dependencies]
+gamex-core = { path = "../core" }
+gamex-scripting = { path = "../scripting" }

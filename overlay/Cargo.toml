@@ -1,0 +1,15 @@
+[package]
+name = "gamex-overlay"
+description = "GameX Launcher floating overlay HUD (SYSTEM_ALERT_WINDOW)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lib]
+name = "gamex_overlay"
+crate-type = ["lib"]
+
+[dependencies]
+gamex-scripting = { path = "../scripting" }
