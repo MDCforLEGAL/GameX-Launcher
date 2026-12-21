@@ -4,6 +4,36 @@ All notable changes to GameX Launcher are listed here.
 This project uses [Semantic Versioning](https://semver.org/) and release
 channels: `alpha`, `beta` and `latest` (stable).
 
+## [Unreleased]
+
+**Release Channel:** Alpha — next milestone in progress.
+
+### Added
+
+- Android app module in `android/`: Gradle 8.7, AGP 8.5, Kotlin 1.9, minSdk
+  24, targetSdk 34. Debug builds are signed by Gradle, so CI needs no keystore.
+- JNI bridge in `core/src/jni_bridge.rs`: `nativeVersion` and
+  `nativeProfilesJson`, called from `NativeBridge.kt`.
+- Start screen that shows the core build string and the loaded game profiles.
+- GitHub Actions workflow `.github/workflows/build-apk.yml`. It builds the
+  Rust libraries with `cargo ndk`, builds the APK, and publishes a release
+  with the channel label taken from the tag.
+
+### Changed
+
+- `.gitignore` also ignores `android/app/src/main/jniLibs/` and Android build
+  caches.
+
+### Removed
+
+- Nothing.
+
+### Security & Fair-Play
+
+- The JNI bridge only reads profile JSON files from the app folder. It has no
+  game process, memory or input access.
+- The overlay permission is declared but not used yet.
+
 ## [v0.1.0-alpha] - 2026-12-21
 
 **Release Channel:** Alpha — early core architecture, experimental test build.

@@ -46,6 +46,30 @@ cargo build --workspace          # desktop check
 cargo test --workspace           # unit tests
 ```
 
+## Android app
+
+The small app in `android/` proves the link: it shows the core build string and
+the game profiles that Rust loaded. The full launcher hub comes later.
+
+```bash
+# 1. Build the Rust library for a device ABI
+cargo install cargo-ndk
+rustup target add aarch64-linux-android
+cargo ndk -t arm64-v8a -o ./android/app/src/main/jniLibs build --release
+
+# 2. Build the APK
+cd android && ./gradlew assembleDebug
+```
+
+You need the Android SDK with platform 34. A phone or emulator on x86_64 needs
+an `x86_64-linux-android` build too, because the app loads `libgamex_core.so`.
+
+### Releases
+
+Push a tag such as `v0.2.0-beta`. The GitHub Actions workflow builds the APK
+and publishes a release. The channel comes from the tag name: `alpha`, `beta`,
+`test` or `rc`, and anything else is a stable release.
+
 Android NDK cross-compilation, for example with `cargo-ndk`:
 
 ```bash
