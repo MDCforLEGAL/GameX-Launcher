@@ -37,7 +37,7 @@ channels: `alpha`, `beta` and `latest` (stable).
 ## [v0.1.0-alpha] - 2026-12-21
 
 **Release Channel:** Alpha — early core architecture, experimental test build.
-No APK yet: this milestone is the Rust workspace and the scripting sandbox.
+The APK is built by CI and attached to this release.
 
 ### Added
 
@@ -55,6 +55,9 @@ No APK yet: this milestone is the Rust workspace and the scripting sandbox.
 - Placeholder crates for the floating overlay and the launcher UI.
 - Android NDK cross-compilation settings, including 16 KiB page alignment for
   Android 15 and newer.
+- First installable APK (`GameX-Launcher-v0.1.0-alpha.apk`): the launcher
+  screen shows the Rust core build string and the loaded game profiles. Built
+  for `arm64-v8a` and `armeabi-v7a`, debug-signed by CI.
 
 ### Changed
 
